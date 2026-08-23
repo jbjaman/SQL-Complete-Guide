@@ -1,1 +1,1 @@
-# DBMS-PostgreSQL-SQL
+# SQL Complete Guide
