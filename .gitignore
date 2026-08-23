@@ -1,0 +1,22 @@
+# Database Files (বাইনারি ডাটাবেস ফাইল যা লোকালি তৈরি হয়)
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# VS Code Personal Settings (যদি লোকাল কোনো কনফিগারেশন থাকে)
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Temporary / Log Files
+*.log
+*.tmp
