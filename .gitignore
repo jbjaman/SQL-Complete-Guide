@@ -19,4 +19,7 @@ Thumbs.db
 
 # Temporary / Log Files
 *.log
-*.tmp
+*.tmp 
+
+
+*.session.sql
