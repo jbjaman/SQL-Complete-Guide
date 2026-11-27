@@ -38,3 +38,10 @@ SELECT * FROM employees;
 
 ALTER TABLE employees RENAME COLUMN name TO full_name;
 
+
+-- Problem Solving
+
+ALTER TABLE employees ADD COLUMN department VARCHAR(150);
+
+ALTER TABLE employees DROP COLUMN email;
+
