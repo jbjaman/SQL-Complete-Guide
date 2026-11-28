@@ -50,3 +50,17 @@ SELECT * FROM employees;
 SELECT * FROM employees WHERE salary >= 40000;
 
 SELECT * FROM employees WHERE department_id = 2 AND salary >40000;
+
+SELECT * FROM employees WHERE department_id = 2 OR department_id = 3;
+
+SELECT * FROM employees WHERE department_id = 2 OR salary > 40000;
+
+SELECT * FROM employees WHERE (department_id = 2 OR department_id = 3) AND salary > 40000;
+
+SELECT * FROM employees WHERE department_id != 2;
+
+SELECT * FROM employees WHERE department_id IN (1,3,5);
+
+SELECT * FROM employees WHERE salary BETWEEN 35000 AND 60000;
+
+SELECT * FROM employees WHERE first_name LIKE 'H%';
