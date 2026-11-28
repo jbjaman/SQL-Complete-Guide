@@ -45,3 +45,8 @@ ALTER TABLE employees ADD COLUMN department VARCHAR(150);
 
 ALTER TABLE employees DROP COLUMN email;
 
+SELECT * FROM employees;
+
+SELECT * FROM employees WHERE salary >= 40000;
+
+SELECT * FROM employees WHERE department_id = 2 AND salary >40000;
