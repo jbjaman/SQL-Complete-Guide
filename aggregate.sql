@@ -10,5 +10,14 @@ SELECT * FROM employees;
 
 -- COUNT(*) Table-এর সব Row গণনা করে, এমনকি কোনো Column-এ NULL থাকলেও।
 
+
 SELECT COUNT(email) FROM employees;
+
+-- COUNT(email)শুধু যেসব Row-তে Email-এর Value আছে সেগুলো গণনা করে। NULL গণনা করে না।
+
+SELECT COUNT(DISTINCT department_id) FROM employees;
+
+--COUNT(DISTINCT column) এটি Duplicate বাদ দিয়ে Unique Value গণনা করে।
+
+-- SUM() কী করে? একটি Numeric Column-এর সব Value যোগ করে Total বের করে। 
 
