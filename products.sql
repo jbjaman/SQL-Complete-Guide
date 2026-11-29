@@ -64,3 +64,19 @@ SELECT * FROM employees WHERE department_id IN (1,3,5);
 SELECT * FROM employees WHERE salary BETWEEN 35000 AND 60000;
 
 SELECT * FROM employees WHERE first_name LIKE 'H%';
+
+SELECT * FROM employees WHERE email IS NULL;
+
+CREATE TABLE combined (
+    id INT,
+    name VARCHAR(50),
+    department_id INT,
+    salary DECIMAL(10,2),
+    status TEXT,
+    email TEXT
+)
+
+SELECT * FROM combined;
+
+INSERT INTO combined VALUES (1,	'Rahim',	2,	50000,	'active',	'rahim@gmail.com'),(2,	'Karim'	,1	,35000,	'active',	NULL), (3,	'Hasan'	,3	,60000,	'active',	'hasan@gmail.com'), (4,	'Sakib'	,2	,30000,	'inactive',	NULL),(5,	'Nabil'	,3	,45000,	'active',	'nabil@gmail.com'),(6,	'Fahim'	,1	,25000,	'inactive',	NULL),
+(7,	'Hridoy',	5,	55000,	'active',	'hridoy@gmail.com'),(8,	'Rafi'	,5,	40000	,'active'	,NULL);
