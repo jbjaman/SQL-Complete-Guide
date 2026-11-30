@@ -21,3 +21,17 @@ SELECT COUNT(DISTINCT department_id) FROM employees;
 
 -- SUM() কী করে? একটি Numeric Column-এর সব Value যোগ করে Total বের করে। 
 
+SELECT
+    department_id,
+    COUNT(*) AS total_employees
+FROM employees
+GROUP BY department_id
+ORDER BY total_employees DESC;
+
+SELECT
+    department_id,
+    SUM(salary) AS total_salary
+FROM employees
+GROUP BY department_id
+ORDER BY total_salary DESC
+LIMIT 1;
