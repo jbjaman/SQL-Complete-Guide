@@ -24,7 +24,7 @@
 -- TODO 1.1: Clean reset (drop your 4+ tables with CASCADE if they already exist)
 -- Example: DROP TABLE IF EXISTS tasks, projects, developers, teams CASCADE;
 
-
+DROP TABLE IF EXISTS tasks, projects, developers, teams CASCADE;
 
 -- TODO 1.2: Create at least 4 related tables (`CREATE TABLE`)
 -- Requirements:
@@ -33,7 +33,12 @@
 --     INT / GENERATED ALWAYS AS IDENTITY, VARCHAR/TEXT, NUMERIC(p,s), BOOLEAN, DATE/TIMESTAMP
 --   - Include a self-referencing FK (e.g., manager_id REFERENCES employees(employee_id))
 
-
+CREATE TABLE teams (
+    team_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    team_name VARCHAR(100) NOT NULL UNIQUE,
+    location VARCHAR(100),
+    status VARCHAR(20) NOT NULL CHECK (status IN ('active', 'inactive'))
+);
 
 -- TODO 1.3: Modify a table (`ALTER TABLE`)
 --   - ADD COLUMN (at least 1 new column)
