@@ -92,10 +92,19 @@ CREATE TABLE tasks (
 
 -- TODO 1.3: Modify a table (`ALTER TABLE`)
 --   - ADD COLUMN (at least 1 new column)
+
+ALTER TABLE teams
+ADD COLUMN description TEXT;
+
 --   - ALTER COLUMN (change type or set default)
+
+ALTER TABLE teams
+ALTER COLUMN status SET DEFAULT 'active';
+
 --   - DROP COLUMN (remove a temporary/unused column)
 
-
+ALTER TABLE teams
+DROP COLUMN temporary_note;
 
 -- TODO 1.4: Insert sample data using pure SQL (`INSERT INTO ... VALUES ...`)
 -- Requirements (NO CSVs):
