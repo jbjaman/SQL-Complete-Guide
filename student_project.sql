@@ -40,6 +40,56 @@ CREATE TABLE teams (
     status VARCHAR(20) NOT NULL CHECK (status IN ('active', 'inactive'))
 );
 
+-- TABLE 2: DEVELOPERS
+
+CREATE TABLE developers (
+    developer_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    developer_name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    job_title VARCHAR(100) NOT NULL,
+    salary NUMERIC(10, 2) NOT NULL CHECK (salary > 0),
+    bonus_pct NUMERIC(5, 2) CHECK (bonus_pct BETWEEN 0 AND 100),
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    hire_date DATE NOT NULL,
+    team_id INT REFERENCES teams(team_id) ON DELETE SET NULL,
+    manager_id INT REFERENCES developers(developer_id) ON DELETE SET NULL
+);
+
+
+-- TABLE 3: PROJECTS
+
+CREATE TABLE projects (
+    project_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    project_name VARCHAR(150) NOT NULL UNIQUE,
+    description TEXT,
+    budget NUMERIC(12, 2) CHECK (budget >= 0),
+    start_date DATE NOT NULL,
+    end_date DATE,
+    team_id INT REFERENCES teams(team_id) ON DELETE SET NULL,
+    CHECK (end_date IS NULL OR end_date >= start_date)
+);
+
+
+-- TABLE 4: TASKS
+
+CREATE TABLE tasks (
+    task_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    task_title VARCHAR(150) NOT NULL,
+    description TEXT,
+    priority VARCHAR(20) NOT NULL
+        CHECK (priority IN ('low', 'medium', 'high')),
+    status VARCHAR(20) NOT NULL
+        CHECK (status IN ('pending', 'in_progress', 'completed')),
+    estimated_hours NUMERIC(6, 2) CHECK (estimated_hours >= 0),
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    due_date DATE,
+    project_id INT REFERENCES projects(project_id) ON DELETE SET NULL,
+    developer_id INT REFERENCES developers(developer_id) ON DELETE SET NULL
+);
+
+
+
+
 -- TODO 1.3: Modify a table (`ALTER TABLE`)
 --   - ADD COLUMN (at least 1 new column)
 --   - ALTER COLUMN (change type or set default)
